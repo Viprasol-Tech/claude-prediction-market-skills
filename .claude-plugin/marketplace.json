@@ -1,0 +1,25 @@
+{
+  "name": "claude-prediction-market-skills",
+  "description": "Free Claude Code skills for building Kalshi and Polymarket bots: current APIs and auth, fees and odds maths, order books and execution, market making, resolution and access rules.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "prediction-markets",
+      "source": "./plugins/prediction-markets",
+      "description": "6 skills: kalshi-api, polymarket-clob, binary-odds-math, orderbook-execution, market-making and resolution-compliance, with a tested fee/EV/Kelly/arbitrage calculator and an order-book fill pricer.",
+      "category": "development",
+      "tags": [
+        "prediction-markets",
+        "kalshi",
+        "polymarket",
+        "trading-bot",
+        "market-making",
+        "arbitrage",
+        "odds"
+      ]
+    }
+  ]
+}

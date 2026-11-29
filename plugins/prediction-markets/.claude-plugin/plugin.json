@@ -1,0 +1,27 @@
+{
+  "name": "prediction-markets",
+  "displayName": "Prediction Markets",
+  "version": "1.0.0",
+  "description": "Claude Code skills for engineers building Kalshi and Polymarket bots, current to late 2026: Kalshi Trade API v2 (signing, fixed-point prices, V2 orders, order groups, token rate limits), Polymarket CLOB (L1/L2 auth, Deposit Wallets, pUSD and approvals, order types, neg-risk, V2), fees and odds maths with Kelly sizing and cross-venue arbitrage, order books and execution, market making with rewards and kill switches, and resolution, access and compliance.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-prediction-market-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-prediction-market-skills",
+  "license": "MIT",
+  "keywords": [
+    "prediction-markets",
+    "kalshi",
+    "polymarket",
+    "trading-bot",
+    "market-making",
+    "arbitrage",
+    "kelly-criterion",
+    "orderbook",
+    "event-contracts",
+    "uma",
+    "claude-code-skills"
+  ]
+}
