@@ -131,6 +131,7 @@ Corrections that link the venue's own docs are the most valuable
 contribution: these APIs changed several times in 2026. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py`
 before opening a PR. More free Claude Code packs from Viprasol:
+[claude-telegram-bot-skills](https://github.com/Viprasol-Tech/claude-telegram-bot-skills) ·
 [claude-broker-api-skills](https://github.com/Viprasol-Tech/claude-broker-api-skills) ·
 [claude-backtesting-skills](https://github.com/Viprasol-Tech/claude-backtesting-skills) ·
 [claude-trading-skills](https://github.com/Viprasol-Tech/claude-trading-skills) ·
