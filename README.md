@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Prediction Market Skills: Claude Code skills for building Kalshi and Polymarket bots." width="100%">
 
-### Claude Code skills for Kalshi and Polymarket bots, current to late 2026
+# Claude Prediction Market Skills: Kalshi and Polymarket Bots
+
+Claude Code skills for Kalshi and Polymarket bots, current to late 2026.
 
 **Kalshi API v2 · Polymarket CLOB · fees, EV and Kelly · order books · market making · resolution and access rules**<br>
 Built for the 2026 APIs: Kalshi's V2 orders and fixed-point prices, Polymarket's new SDK, pUSD and V2 markets.
@@ -13,7 +15,7 @@ Built for the 2026 APIs: Kalshi's V2 orders and fixed-point prices, Polymarket's
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-prediction-market-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-prediction-market-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -63,7 +65,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-prediction-market-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -103,6 +113,30 @@ buy YES 250: filled 250.0000 over 3 levels, avg 0.4492, worst 0.4700, slippage 0
 
 Kalshi sends bids only, best last; the YES asks above are derived from the
 NO bids.
+
+## ❓ Questions people ask
+
+### Why does the Kalshi API return 410 Gone on the old /portfolio/orders endpoints?
+
+As of November 2026, the old `/portfolio/orders` write endpoints return 410 Gone since June 2026. Use `POST /portfolio/events/orders` instead. Market orders were removed, so to take liquidity send IOC at your worst acceptable price. The `side` field is `bid` to buy YES and `ask` to sell YES.
+[More on this](plugins/prediction-markets/skills/kalshi-api/SKILL.md)
+
+### In the Kalshi order book response, which element is the best bid?
+
+The last element. Kalshi returns bids only, as `yes_dollars` and `no_dollars` lists of `[price, count]`, in ascending order, so the best bid is the last element. Taking `yes_dollars[0]` as the best bid is a classic bug because it is the worst. The YES ask is `1 - best NO bid`.
+[More on this](plugins/prediction-markets/skills/orderbook-execution/SKILL.md)
+
+### Does Polymarket's py-clob-client still work?
+
+As of November 2026, no. `Polymarket/py-clob-client` is archived and no longer functional, and `py-clob-client-v2` is deprecated. Use the unified SDK `polymarket-client` on PyPI or `@polymarket/client`. Collateral is also pUSD since the CLOB V2 upgrade (28 April 2026), not USDC.e.
+[More on this](plugins/prediction-markets/skills/polymarket-clob/SKILL.md)
+
+### Why does Polymarket reject my buys and sells on a neg-risk market?
+
+Neg-risk markets also need pUSD and outcome-token approvals for the Neg Risk Adapter. Without them the CLOB rejects buys (pUSD) and sells (outcome tokens). The SDK's approvals helper `setupTradingApprovals` does not grant these, so add them yourself and check `allowance` and `isApprovedForAll` on-chain before trading.
+[More on this](plugins/prediction-markets/skills/polymarket-clob/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
